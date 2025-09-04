@@ -6,47 +6,39 @@ class DataProcessor:
         self._clean_data()
 
     def _clean_data(self):
-        # Garantir que release_date é datetime
-        if "release_date" in self.df.columns:
-            self.df["release_date"] = pd.to_datetime(
-                self.df["release_date"], errors="coerce"
+        # Converter Release date em datetime
+        if "Release date" in self.df.columns:
+            self.df["Release date"] = pd.to_datetime(
+                self.df["Release date"], errors="coerce"
             )
         else:
-            self.df["release_date"] = pd.NaT
+            self.df["Release date"] = pd.NaT
 
         # Converter colunas numéricas
         numeric_cols = [
-            "positive_ratings", "negative_ratings", "dlc_count",
-            "screenshots", "movies", "metacritic_score", "price"
+            "Price", "DLC count", "Metacritic score",
+            "Positive", "Negative"
         ]
         for col in numeric_cols:
             if col in self.df.columns:
                 self.df[col] = pd.to_numeric(self.df[col], errors="coerce").fillna(0)
             else:
-                self.df[col] = 0  # cria se não existir
+                self.df[col] = 0
 
-        # Criar materiais de demonstração (screenshots + movies)
-        if "screenshots" in self.df.columns and "movies" in self.df.columns:
-            self.df["demo_materials"] = self.df["screenshots"] + self.df["movies"]
-        else:
-            self.df["demo_materials"] = 0
+        # Garantir que OS sejam booleanos
+        for col in ["Windows", "Mac", "Linux"]:
+            if col in self.df.columns:
+                self.df[col] = self.df[col].astype(bool)
+            else:
+                self.df[col] = False
 
-        # Normalizar publisher e gêneros
-        if "publisher" in self.df.columns:
-            self.df["publisher"] = self.df["publisher"].fillna("Unknown")
-        else:
-            self.df["publisher"] = "Unknown"
-
-        if "genres" in self.df.columns:
-            self.df["genres"] = self.df["genres"].fillna("").str.lower()
-        else:
-            self.df["genres"] = ""
-
-        # Normalizar título
-        if "title" in self.df.columns:
-            self.df["title"] = self.df["title"].fillna("Unknown")
-        else:
-            self.df["title"] = "Unknown"
+        # Preencher valores nulos em texto
+        text_cols = ["Name", "Publishers", "Genres"]
+        for col in text_cols:
+            if col in self.df.columns:
+                self.df[col] = self.df[col].fillna("Unknown")
+            else:
+                self.df[col] = "Unknown"
 
     def get_data(self):
         return self.df

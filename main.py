@@ -1,10 +1,20 @@
 from data_processor import DataProcessor
 from analysis import BusinessAnalyzer
 from visualizer import Visualizer
+import pandas as pd
+
+csv_path = r"C:\Users\sabri\PycharmProjects\pythonProject22\projeto_fase2\steam_games.csv"
+df = pd.read_csv(csv_path)
+
+print("Colunas do CSV:")
+print(df.columns.tolist())
+
+print("\nPrimeiras linhas:")
+print(df.head(5))
 
 def main():
     # Carregar dados
-    processor = DataProcessor("steam_games.csv")
+    processor = DataProcessor("projeto_fase2/steam_games.csv")
     df = processor.get_data()
 
     analyzer = BusinessAnalyzer(df)
