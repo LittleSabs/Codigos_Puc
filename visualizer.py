@@ -45,3 +45,4 @@ class Visualizer:
         plt.xlabel("Preço")
         plt.ylabel("Avaliações Positivas")
         plt.show()
+

@@ -41,3 +41,4 @@ class BusinessAnalyzer:
         subset = self.df[self.df["Price"] > 0]  # só jogos pagos
         correlation = subset["Price"].corr(subset["Positive"])
         return correlation
+
